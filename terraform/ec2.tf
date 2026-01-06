@@ -10,3 +10,4 @@ resource "aws_instance" "app" {
     Name = "Java-Tomcat-Server"
   }
 }
+
