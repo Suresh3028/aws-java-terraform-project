@@ -11,3 +11,22 @@ resource "aws_instance" "app" {
   }
 }
 
+
+
+
+resource "aws_launch_template" "nginx" {
+  image_id = "ami-0f58b397bc5c1f2e8"
+  instance_type = "t2.micro"
+  user_data = filebase64("../scripts/nginx.sh")
+}
+
+resource "aws_autoscaling_group" "nginx_asg" {
+  desired_capacity = 2
+  max_size = 4
+  min_size = 1
+  vpc_zone_identifier = aws_subnet.public[*].id
+  launch_template {
+    id = aws_launch_template.nginx.id
+    version = "$Latest"
+  }
+}

@@ -1,3 +1,3 @@
-output "public_ip" {
-  value = aws_instance.app.public_ip
+output "application_url" {
+  value = aws_lb.public_alb.dns_name
 }
